@@ -4,18 +4,19 @@ import {
   ArrowUpRight,
   BookOpenCheck,
   BriefcaseBusiness,
+  Boxes,
+  FileSearch,
   CheckCircle2,
   Download,
   Mail,
+  Lock,
   MapPin,
-  ShieldCheck,
 } from "lucide-react";
-import { ArchitectureViewer } from "@/components/ArchitectureViewer";
 import { Navbar } from "@/components/Navbar";
 import { RevealObserver } from "@/components/RevealObserver";
 import { ScreenshotFigure } from "@/components/ScreenshotFigure";
 import { SectionHeading } from "@/components/SectionHeading";
-import { jarvisCapabilities, ragCapabilities, skills } from "./data";
+import { auraplexCapabilities, jarvisCapabilities, skills, smartTrackCapabilities } from "./data";
 
 const externalProps = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -52,15 +53,15 @@ export default function Home() {
       <header className="hero" id="top">
         <div className="container hero-grid">
           <div className="hero-copy reveal is-visible">
-            <div className="availability"><span />2027 届 · AI 应用研发</div>
+            <div className="availability"><span />2027 届 · AI 应用 / Agent 工程</div>
             <p className="hero-kicker">WU ZHONGHENG / 吴忠衡</p>
             <h1>
-              把大模型能力，
-              <span>做成可验证的系统。</span>
+              把 AI 和软件，
+              <span>落进真实业务现场。</span>
             </h1>
-            <p className="hero-role">AI 应用研发 / Agent / AI Backend</p>
+            <p className="hero-role">AI 应用 / Agent / 工业软件</p>
             <p className="hero-summary">
-              信息科技本科生，主要方向为 AI 应用开发、RAG、Agent 与后端工程。关注大模型能力在真实业务中的落地，以及检索、评测、可观测性与 Agent 工程化。
+              信息科技本科生，在工业自动化公司实习。做过对接 OCR 相机与三菱 PLC 的产线追溯系统、带人工确认的个人 AI Agent，以及基于 Huly 二次开发的企业业务平台。关注让 AI 的每一步都可检查、可确认、可追溯。
             </p>
             <div className="hero-meta">
               <span>Taylor&apos;s University</span>
@@ -84,25 +85,25 @@ export default function Home() {
             <div className="system-topbar"><span /><span /><span /><em>AI APPLICATION SYSTEM</em></div>
             <div className="system-body">
               <div className="signal-card signal-input">
-                <span>01 / INPUT</span>
-                <strong>Documents & Intent</strong>
-                <p>真实文档、用户问题与业务约束</p>
+                <span>01 / FACTORY</span>
+                <strong>Smart Track V2</strong>
+                <p>OCR 相机 · 三菱 PLC · SAP 追溯</p>
               </div>
-              <div className="system-line"><span>retrieve</span><i /></div>
+              <div className="system-line"><span>trace</span><i /></div>
               <div className="signal-card signal-core">
-                <span>02 / CORE</span>
-                <strong>RAG + Agent</strong>
-                <p>Hybrid Retrieval · Rerank · Tools</p>
-                <div className="core-metrics"><b>Recall@5</b><strong>21/21</strong><em>BEST OFFLINE</em></div>
+                <span>02 / AGENT</span>
+                <strong>JARVIS</strong>
+                <p>Planning · Memory · RAG · Human-in-the-loop</p>
+                <div className="core-metrics"><b>Spec-driven phases</b><strong>16A</strong><em>AND COUNTING</em></div>
               </div>
-              <div className="system-line"><span>ground</span><i /></div>
+              <div className="system-line"><span>operate</span><i /></div>
               <div className="signal-card signal-output">
-                <span>03 / OUTPUT</span>
-                <strong>Verified Action</strong>
-                <p>Citation · Trace · Human Approval</p>
+                <span>03 / BUSINESS</span>
+                <strong>Auraplex Platform</strong>
+                <p>订单 · 采购 · 报价 · WhatsApp</p>
               </div>
             </div>
-            <div className="system-footer"><span><i />Evaluation ready</span><span>Python · FastAPI · TypeScript</span></div>
+            <div className="system-footer"><span><i />Simulation &amp; review ready</span><span>Python · TypeScript · C#</span></div>
           </div>
         </div>
       </header>
@@ -112,177 +113,132 @@ export default function Home() {
       <main>
         <section className="section projects-section" id="projects">
           <div className="container">
-            <SectionHeading eyebrow="01 / SELECTED WORK" title="项目经历" description="从检索质量到可靠执行：用完整工程链路回答 AI 应用如何落地。" />
+            <SectionHeading eyebrow="01 / SELECTED WORK" title="项目经历" description="产线、个人助理、企业业务：三个从需求到交付都由我负责的系统。" />
+            <p className="enterprise-disclosure reveal">截图均为模拟环境或测试工作区，客户、人名、电话与价格都是演示数据。</p>
 
             <article className="project project-rag">
               <div className="project-header reveal">
                 <div>
-                  <div className="tag-row"><Tag>核心项目</Tag><Tag tone="teal">RAG</Tag><Tag tone="neutral">AI Application</Tag><Tag tone="neutral">Backend</Tag></div>
+                  <div className="tag-row"><Tag>核心项目</Tag><Tag tone="teal">工业软件</Tag><Tag tone="neutral">C# · Python</Tag><Tag tone="neutral"><Lock size={11} aria-hidden="true" />&nbsp;私有仓库</Tag></div>
                   <p className="project-number">PROJECT 01</p>
-                  <h3>AI Knowledge Server <span>/ MAX</span></h3>
-                  <p className="project-lead">面向真实文档问答场景构建的 RAG 系统，覆盖混合检索、Reranking、引用追踪、无依据拒答、Langfuse 全链路观测与离线评测。</p>
+                  <h3>Smart Track V2 <span>/ 产线 OCR 追溯系统</span></h3>
+                  <p className="project-lead">给贴标、包装产线用的 Windows 系统：接收相机 OCR 结果，按产品规则判定合格或剔除，联动 PLC，记录批次追溯，并和客户 SAP 自动交换数据。新版还用软件页面替代了设备的触摸屏。</p>
                 </div>
-                <a className="project-link" href="https://github.com/maxwu2579/ai-knowledge-server" aria-label="查看 AI Knowledge Server GitHub 仓库" {...externalProps}><GithubMark size={19} />查看源码<ArrowUpRight size={16} /></a>
               </div>
 
               <div className="project-stats reveal">
-                <div><span>Evidence Recall@5</span><strong>21/21</strong><p>最佳离线实验</p></div>
-                <div><span>Backend tests</span><strong>183</strong><p>核心后端测试通过</p></div>
-                <div><span>Evaluation set</span><strong>25</strong><p>题离线验收集</p></div>
-                <div><span>Design stance</span><strong>Production-oriented</strong><p>面向生产思路设计</p></div>
+                <div><span>Automated tests</span><strong>1,400+</strong><p>pytest + xUnit 测试用例</p></div>
+                <div><span>Release</span><strong>v0.11</strong><p>安装包 + 中英文说明书</p></div>
+                <div><span>Integrations</span><strong>SICK · 三菱 · SAP</strong><p>相机、PLC、企业系统</p></div>
+                <div><span>Validation</span><strong>Simulation-first</strong><p>FakeCamera / FakePLC</p></div>
               </div>
 
-              <div className="stack-line reveal" aria-label="AI Knowledge Server 技术栈">
-                {['Python', 'FastAPI', 'Next.js', 'React', 'TypeScript', 'ChromaDB', 'Cross-Encoder', 'Langfuse', 'APISIX', 'ONNX'].map((item) => <span key={item}>{item}</span>)}
+              <div className="stack-line reveal" aria-label="Smart Track V2 技术栈">
+                {['C# / WinForms', 'Python', 'FastAPI', 'PostgreSQL', 'Alembic', 'TCP/IP', 'MX Component', 'SFTP', 'pytest', 'xUnit'].map((item) => <span key={item}>{item}</span>)}
               </div>
 
               <div className="rag-feature-grid">
                 <div className="feature-copy reveal">
                   <span className="mini-label">CAPABILITIES</span>
-                  <h4>让回答有依据，让结果可复查</h4>
-                  <p>系统不只生成答案，还保留检索证据、引用位置与完整链路，使每一步都能被检查和改进。</p>
-                  <CapabilityList items={ragCapabilities} />
+                  <h4>从一次扫描到一条可追溯记录</h4>
+                  <p>客户端负责现场操作，后端负责规则判定与持久化；每次扫描的判定依据、剔除请求和操作人都会留下记录。</p>
+                  <CapabilityList items={smartTrackCapabilities} />
                 </div>
                 <ScreenshotFigure
-                  src="/images/rag-chat.png"
-                  alt="MAX Knowledge Assistant 文档问答界面，展示无依据拒答、带页码引用的回答和来源数量"
-                  title="Grounded Document QA"
-                  description="在真实文档上回答问题；证据不足时明确拒答，答案附带文件与页码引用。"
+                  src="/images/smart-track-console.png"
+                  width={1600}
+                  height={804}
+                  alt="Smart Track V2 生产控制台：模拟模式下运行中，显示 PASS 判定、扫描结果列表和 PASS / RED / NO_READ 计数"
+                  title="生产控制台"
+                  description="运行中的批次：每次扫描实时判定，并说明判定依据；RED 结果会发起剔除。"
                   priority
                   className="main-screenshot"
                 />
               </div>
 
               <div className="screenshot-grid">
-                <ScreenshotFigure src="/images/rag-sources.png" alt="MAX 展开的检索来源面板，展示 passage、来源文件、页码和距离信息" title="检索证据与引用追踪" description="展开检索结果即可查看实际 passages、来源文件、页码及检索信息，让回答结果可验证。" />
-                <ScreenshotFigure src="/images/rag-langfuse.png" alt="Langfuse Trace 页面，展示 Query Rewrite、Retrieval、Rerank 与 Answer Generation 链路" title="可观测性与链路追踪" description="使用 Langfuse 追踪 Query Rewrite → Retrieval → Rerank → Answer Generation，并观察 latency、span 与输出。" />
+                <ScreenshotFigure src="/images/smart-track-machine.png" width={1600} height={805} alt="Smart Track V2 Machine 页面：配方、计数、偏移参数、报警和轴控制" title="Machine 页面 / 替代触摸屏" description="把原来触摸屏上的参数、配方、报警和轴控制搬进软件，没有 PLC 时也能用模拟数据演示。" />
+                <ScreenshotFigure src="/images/smart-track-history.png" width={1600} height={804} alt="Smart Track V2 历史页面：按批次、产品、结果筛选扫描记录并导出 Excel" title="历史追溯与导出" description="按批次、产品、结果和时间检索每一次扫描，套用导出模板生成 Excel。" />
               </div>
-
-              <ArchitectureViewer />
             </article>
 
-            <article className="project project-jarvis">
+            <article className="project project-jarvis-v2">
               <div className="project-header reveal">
                 <div>
-                  <div className="tag-row"><Tag tone="violet">持续开发中</Tag><Tag>Agent</Tag><Tag tone="neutral">AI Backend</Tag><Tag tone="teal">Human-in-the-loop</Tag></div>
+                  <div className="tag-row"><Tag tone="violet">持续开发中</Tag><Tag>Agent</Tag><Tag tone="teal">Human-in-the-loop</Tag><Tag tone="neutral"><Lock size={11} aria-hidden="true" />&nbsp;私有仓库</Tag></div>
                   <p className="project-number">PROJECT 02</p>
-                  <h3>JARVIS <span>/ Agentic AI Personal Assistant</span></h3>
-                  <p className="project-lead">面向个人任务与知识管理构建的 Agent AI 助手，探索自然语言任务规划、Human-in-the-loop、持久化执行、Tool Calling、Memory 与外部服务集成。</p>
+                  <h3>JARVIS <span>/ 本地优先的个人 AI Agent</span></h3>
+                  <p className="project-lead">能规划、记忆、查文档、提醒，还能控制机械臂的个人助理。核心原则是模型只提建议，任何会改变数据或驱动硬件的动作，都要先给人看预览、经确认后才执行。</p>
                 </div>
-                <a className="project-link" href="https://github.com/maxwu2579/jarvis-personal-assistant" aria-label="查看 JARVIS GitHub 仓库" {...externalProps}><GithubMark size={19} />查看源码<ArrowUpRight size={16} /></a>
               </div>
 
-              <div className="active-development reveal"><span className="pulse" /><div><strong>Active Development</strong><p>当前仍在持续开发与验证中，不作为已完成商业产品展示。</p></div></div>
+              <div className="project-stats reveal">
+                <div><span>Iterations</span><strong>Phase 0 → 16A</strong><p>每阶段先写规格再实现</p></div>
+                <div><span>Test files</span><strong>81</strong><p>后端自动化测试</p></div>
+                <div><span>Migrations</span><strong>19</strong><p>Alembic 管理数据库结构</p></div>
+                <div><span>Model</span><strong>DeepSeek</strong><p>OpenAI 兼容网关，可替换</p></div>
+              </div>
 
               <div className="stack-line reveal" aria-label="JARVIS 技术栈">
-                {['Python', 'FastAPI', 'React', 'TypeScript', 'SQLAlchemy', 'Alembic', 'Microsoft Graph'].map((item) => <span key={item}>{item}</span>)}
+                {['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'SQLite / PostgreSQL', 'React', 'TypeScript', 'Whisper', 'Tailscale', 'Microsoft Graph'].map((item) => <span key={item}>{item}</span>)}
               </div>
 
-              <div className="jarvis-hero-grid">
-                <ScreenshotFigure src="/images/jarvis-task.png" alt="JARVIS 任务管理界面，自然语言请求被创建为等待用户确认的任务草稿" title="自然语言任务规划" description="请求先形成结构化任务草稿，经用户确认后才进入执行流程；Human-in-the-loop 是默认安全边界。" className="jarvis-main" />
-                <div className="feature-copy compact reveal"><span className="mini-label">AGENT WORKFLOW</span><h4>从提案到执行，每一步可追踪</h4><CapabilityList items={jarvisCapabilities} /></div>
+              <div className="feature-copy reveal jarvis-copy">
+                <span className="mini-label">AGENT WORKFLOW</span>
+                <h4>先提案，再确认，最后执行</h4>
+                <CapabilityList items={jarvisCapabilities} />
               </div>
 
-              <div className="jarvis-gallery">
-                <ScreenshotFigure src="/images/jarvis-execution.png" alt="JARVIS 执行列表与 Execution 详情，显示队列状态和 Correlation ID" title="持久化执行流程" description="任务进入 Execution Queue 后由状态管理与 Worker 处理，并保留 Correlation ID、执行状态与详情。" />
-                <ScreenshotFigure src="/images/jarvis-memory.png" alt="JARVIS 个人记忆管理页面，用于保存偏好、背景与固定限制" title="个人长期记忆" description="保存相对稳定的个人偏好、背景与固定限制，为后续 Agent 上下文设计提供基础。" />
-              </div>
-
-              <div className="testing-module reveal">
-                <div className="testing-copy">
-                  <span className="mini-label">ENGINEERING DESIGN / TESTING</span>
-                  <h4>隔离测试环境</h4>
-                  <p>使用 Mock LLM 验证对话、任务、Memory 与 Workflow 逻辑，避免消耗真实模型 API 配额或修改正式环境数据。</p>
-                  <div className="test-note"><ShieldCheck size={19} aria-hidden="true" /><span>截图中的 <b>fake-model</b> 与 <b>This is a fake reply.</b> 是 intentionally isolated test environment 的预期行为，不代表真实模型尚未接入。</span></div>
-                </div>
-                <div className="testing-image">
-                  <a href="/images/jarvis-test-env.png" target="_blank" rel="noopener noreferrer" aria-label="查看 JARVIS 隔离测试环境原图">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src="/images/jarvis-test-env.png" alt="JARVIS 隔离测试环境，界面明确显示 fake-model 和 This is a fake reply" />
-                  </a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section className="section enterprise-section" id="enterprise">
-          <div className="container">
-            <SectionHeading eyebrow="02 / ENTERPRISE ENGINEERING" title="企业工程实践" description="把 AI 系统之外的工程能力，落在可追溯的数据链路、明确的安全边界与可交付的业务工具上。" />
-            <p className="enterprise-disclosure reveal">下方为脱敏或 Demo 界面截图；模拟环境、设备未连接及未验证状态均按画面原样说明。</p>
-
-            <article className="project enterprise-project">
-              <div className="project-header reveal">
-                <div>
-                  <div className="tag-row"><Tag tone="teal">Development / Simulation Validated</Tag><Tag tone="neutral">Industrial Software</Tag></div>
-                  <p className="project-number">ENTERPRISE PROJECT 01</p>
-                  <h3>Smart Track V2 <span>/ 工业 OCR 追溯与异常检测系统</span></h3>
-                  <p className="project-lead">面向工业生产现场的 Windows 桌面系统：目标是接收相机 OCR 扫描数据，按产品规则区分合格与异常，并支持批次追溯和历史查询；当前以模拟输入验证。</p>
-                </div>
-              </div>
-              <div className="stack-line reveal" aria-label="Smart Track V2 技术栈">
-                {['C# / WinForms', 'Python / FastAPI', 'PostgreSQL', 'TCP/IP', 'MX Component 适配', 'pytest / xUnit'].map((item) => <span key={item}>{item}</span>)}
-              </div>
-              <div className="enterprise-body">
-                <div className="enterprise-copy reveal">
-                  <span className="mini-label">ENGINEERING HIGHLIGHTS</span>
-                  <h4>从扫描事件到可追溯结果</h4>
-                  <CapabilityList items={[
-                    'Factory / Product / Batch 管理与版本化产品规则',
-                    '区分 Duplicate、Low Score、Count Too Short 与 No Read',
-                    '扫描记录持久化、历史检索与 Excel 导出',
-                    'FakeCamera / FakePLC 自动化验证、异常恢复和拒绝输出安全边界',
-                  ]} />
-                  <p className="enterprise-status">真实相机与 PLC 连接仍需现场验证；模拟分流不代表实际 PLC 写入或生产上线。</p>
-                </div>
-                <div className="workflow-panel reveal" aria-label="Smart Track V2 工程链路示意，非运行截图">
-                  <span className="mini-label">SYSTEM FLOW / SIMULATION</span>
-                  <div className="workflow-steps"><span>OCR Scan</span><span>Rule Check</span><span>Trace &amp; Review</span></div>
-                  <p>WinForms 客户端 → FastAPI → PostgreSQL</p>
-                  <small>设备接入与 MX Component 适配处于开发及现场验证阶段</small>
-                </div>
-              </div>
-              <div className="enterprise-gallery">
-                <ScreenshotFigure src="/images/smart-track-console-redacted.png" width={1731} height={909} alt="Smart Track V2 Console 脱敏截图：FAKE CAM、NOT RUNNING、无扫描结果，且拒绝输出不可用" title="Console / 模拟运行台" description="脱敏截图：当前为 FakeCamera 模拟输入，尚无扫描结果；画面提示 MX Component 不可用、拒绝输出未写入，不能视作现场生产验证。" />
-                <ScreenshotFigure src="/images/smart-track-profiles-redacted.png" width={1731} height={909} alt="Smart Track V2 Profiles 脱敏截图：产品规则列表与版本列，工厂和产品标识已遮盖" title="Profiles / 产品规则" description="脱敏截图：展示 Minimum Score、Expected Count 和规则版本字段；该画面未选中产品，右侧详情与历史版本表为空。" />
+              <div className="gallery-3">
+                <ScreenshotFigure src="/images/jarvis-planning.png" width={890} height={1080} alt="JARVIS 规划 Agent：一句话生成三项任务的可编辑计划，无法自动核对的时间需要人工勾选确认" title="规划 Agent / 人工核对" description="一句话生成多步计划；模型拿不准的时间标红，必须人工核对后才能创建。" />
+                <ScreenshotFigure src="/images/jarvis-document-qa.png" width={890} height={1060} alt="JARVIS 文档问答：混合检索后回答，附 C1 到 C3 引用证据和原文片段" title="文档问答 / 引用证据" description="只根据检索到的文档回答，C1、C2 等引用由后端分配，模型无法伪造。" />
+                <ScreenshotFigure src="/images/jarvis-robot.png" width={920} height={730} alt="JARVIS 机械臂面板：模拟驱动执行抓取放置任务，显示进度和停止按钮" title="机械臂控制 / 模拟驱动" description="确认后才执行，面板实时显示进度，随时一键停止；当前为模拟驱动。" />
               </div>
             </article>
 
-            <article className="project enterprise-project">
+            <article className="project project-auraplex">
               <div className="project-header reveal">
                 <div>
-                  <div className="tag-row"><Tag>v1.0.0 Released</Tag><Tag tone="violet">v1.1.0.dev0 Pre-release</Tag><Tag tone="neutral">B1 UI in Development</Tag></div>
-                  <p className="project-number">ENTERPRISE PROJECT 02</p>
-                  <h3>Material Requirement &amp; Stock Checker <span>/ 企业 BOM 与库存核对系统</span></h3>
-                  <p className="project-lead">读取产品 BOM 与库存 Excel，按产品和计划数量计算物料需求，区分缺料、数据异常与库存充足，并导出可复查的报告。</p>
+                  <div className="tag-row"><Tag>二次开发</Tag><Tag tone="teal">全栈</Tag><Tag tone="neutral">基于 Huly · EPL-2.0</Tag></div>
+                  <p className="project-number">PROJECT 03</p>
+                  <h3>Auraplex Platform <span>/ 企业业务平台</span></h3>
+                  <p className="project-lead">在开源 Huly 平台上二次开发，做成公司自己的业务系统：订单生产跟踪、物料采购与报价、审批，以及直接在系统里收发客户 WhatsApp 消息。</p>
                 </div>
-                <a className="project-link" href="https://github.com/maxwu2579/Auraplex_Material_Stock_Checker" aria-label="查看 Material Requirement and Stock Checker GitHub 仓库" {...externalProps}><GithubMark size={19} />查看公开版<ArrowUpRight size={16} /></a>
+                <a className="project-link" href="https://github.com/maxwu2579/auraplex" aria-label="查看 Auraplex Platform GitHub 仓库" {...externalProps}><GithubMark size={19} />查看源码<ArrowUpRight size={16} /></a>
               </div>
-              <div className="stack-line reveal" aria-label="Material Requirement and Stock Checker 技术栈">
-                {['Python', 'Excel', 'SQLite（开发扩展）', 'PyInstaller', 'Automated Testing'].map((item) => <span key={item}>{item}</span>)}
+
+              <div className="project-stats reveal">
+                <div><span>Commits</span><strong>327</strong><p>2026.11 – 2026.12，约 4 周</p></div>
+                <div><span>Modules</span><strong>6+</strong><p>订单、采购、报价、审批等</p></div>
+                <div><span>Integration</span><strong>WhatsApp</strong><p>会话、群聊、配额与资料</p></div>
+                <div><span>Delivery</span><strong>Docker images</strong><p>按版本发布镜像</p></div>
               </div>
-              <div className="enterprise-body">
-                <div className="enterprise-copy reveal">
-                  <span className="mini-label">RELEASED / v1.0.0</span>
-                  <h4>让物料核对结果可复查</h4>
-                  <CapabilityList items={[
-                    '只读解析 BOM 与库存文件，按 Product ID 和 Quantity 计算需求',
-                    '将 Shortage、Exception 与 Enough 分开呈现',
-                    '导出含 Shortage 与 Exceptions 工作表的 Excel 报告',
-                  ]} />
-                  <p className="enterprise-status">公开稳定版为 v1.0.0，v1.1.0.dev0 为 Windows 测试版。截图中的浅蓝 B1 工作台、材料来源与库存图片仍在本地开发；SQLite 历史观察不等于实时库存，AI/外发能力不属于稳定版，云端状态仍为 Cloud Not Verified。</p>
+
+              <div className="stack-line reveal" aria-label="Auraplex Platform 技术栈">
+                {['TypeScript', 'Svelte', 'Node.js', 'Huly Platform', 'Docker', 'WhatsApp'].map((item) => <span key={item}>{item}</span>)}
+              </div>
+
+              <div className="rag-feature-grid">
+                <div className="feature-copy reveal">
+                  <span className="mini-label">BUSINESS MODULES</span>
+                  <h4>把公司日常流程搬进一个系统</h4>
+                  <p>在大型开源 Monorepo 上做功能开发：读懂原有插件架构，新增业务模块，同时保持和上游一致的权限与数据模型。</p>
+                  <CapabilityList items={auraplexCapabilities} />
                 </div>
-                <div className="workflow-panel workflow-panel-material reveal" aria-label="Material Checker 已发布计算流程示意，非运行截图">
-                  <span className="mini-label">BOM WORKFLOW / v1.0.0</span>
-                  <div className="workflow-steps"><span>BOM Calculation</span><span>Stock Validation</span><span>Shortage Detection</span><span>Excel Export</span></div>
-                  <p>源 Excel 只读 · 报告另存</p>
-                  <small>本地历史数据与 Cloud Not Verified 状态需分开理解</small>
-                </div>
+                <ScreenshotFigure
+                  src="/images/auraplex-orders-board.png"
+                  width={1920}
+                  height={1080}
+                  alt="Auraplex 生产看板：订单按待接手、进行中、卡在审批分列，显示负责部门和已用天数"
+                  title="生产看板"
+                  description="订单按待接手、进行中、卡在审批 / 等付款分列，显示负责部门和已用天数。"
+                  className="main-screenshot"
+                />
               </div>
-              <div className="enterprise-gallery material-gallery">
-                <ScreenshotFigure className="material-gallery-featured" src="/images/material-checker-b1-redacted.png" width={1731} height={908} alt="Material Requirement & Stock Checker B1 浅蓝工作台脱敏示意：三语切换、BOM 核对与结果表，业务值已遮盖" title="B1 工作台 / 脱敏展示" description="基于当前本地界面经 AI 辅助脱敏；文件路径、产品与物料编号、数量和时间均已遮盖。展示三语入口和核对结果表结构，不作为真实业务结果证明。" />
-                <ScreenshotFigure src="/images/material-checker-demo.png" width={3750} height={1968} alt="Material Requirement & Stock Checker 本地 Demo 界面：BOM 和库存 Excel 样例计算出一项缺料，Cloud Not Verified" title="BOM 核对 / 安全样例" description="本地 Demo 数据：按样例 BOM 与库存算出 1 项缺料；Local File Checked 只说明本地文件已核对，不代表云端库存已验证。" />
-                <ScreenshotFigure src="/images/inventory-assistant-b1-cropped.png" width={1204} height={1306} alt="Inventory Assistant B1 本地开发界面：空白对话、本地工具入口、UNVERIFIED 与 Cloud Not Verified" title="Inventory Assistant / 本地开发" description="新版助手窗口裁切展示：对话仍为空白，并未展示真实模型回答；本地工具可离线使用，模型外发需另行授权，历史记录不是当前库存。" />
+
+              <div className="screenshot-grid">
+                <ScreenshotFigure src="/images/auraplex-whatsapp.png" width={1920} height={1080} alt="Auraplex WhatsApp Business 会话：在系统内收发客户消息，右侧为客户资料和快捷操作" title="WhatsApp 客户会话" description="在系统里直接回复客户 WhatsApp，右侧是客户资料、拉黑和通话记录等操作。" />
+                <ScreenshotFigure src="/images/auraplex-dashboard.png" width={1920} height={1080} alt="Auraplex 业务仪表盘：审批与订单数据的趋势线、环形图和员工排行" title="业务仪表盘" description="审批和订单数据自动汇总成趋势、类型分布和员工排行，可按时间、员工、部门筛选。" />
               </div>
             </article>
           </div>
@@ -291,7 +247,17 @@ export default function Home() {
         <section className="section other-section" id="other-projects">
           <div className="container">
             <div className="other-projects">
-              <div className="subsection-title reveal"><span>03 / ALSO BUILT</span><h3>其他项目</h3></div>
+              <div className="subsection-title reveal"><span>02 / ALSO BUILT</span><h3>其他项目</h3></div>
+              <article className="small-project reveal">
+                <div className="small-project-icon"><FileSearch /></div>
+                <div><h4>AI Knowledge Server / MAX</h4><p>面向真实文档问答的 RAG 系统：混合检索 + RRF 融合 + Cross-Encoder 重排，回答附文件与页码引用，证据不足时拒答；用 Langfuse 追踪全链路，最佳离线实验 Evidence Recall@5 为 21/21。</p><div className="mini-stack"><span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>Cross-Encoder</span><span>Langfuse</span><span>Next.js</span></div></div>
+                <a href="https://github.com/maxwu2579/ai-knowledge-server" aria-label="查看 AI Knowledge Server GitHub 仓库" {...externalProps}><GithubMark /> <ArrowUpRight /></a>
+              </article>
+              <article className="small-project reveal">
+                <div className="small-project-icon"><Boxes /></div>
+                <div><h4>Material Requirement &amp; Stock Checker</h4><p>读取产品 BOM 与库存 Excel，按计划产量计算物料需求，区分缺料、数据异常与库存充足，并导出可复查的 Excel 报告；v1.0.0 已发布为 Windows 安装包。</p><div className="mini-stack"><span>Python</span><span>Excel</span><span>SQLite</span><span>PyInstaller</span></div></div>
+                <a href="https://github.com/maxwu2579/Auraplex_Material_Stock_Checker" aria-label="查看 Material Checker GitHub 仓库" {...externalProps}><GithubMark /> <ArrowUpRight /></a>
+              </article>
               <article className="small-project reveal">
                 <div className="small-project-icon"><BookOpenCheck /></div>
                 <div><h4>AI 代码差异审查服务</h4><p>构建异步代码审查 HTTP 服务，接收 unified diff 后按文件边界分块扫描并生成结构化结果；支持轮询与 SSE，并实现幂等键、内容缓存、限流及并发控制。</p><div className="mini-stack"><span>Python</span><span>FastAPI</span><span>asyncio</span><span>SSE</span><span>DeepSeek API</span></div></div>
@@ -303,7 +269,7 @@ export default function Home() {
 
         <section className="section" id="experience">
           <div className="container">
-            <SectionHeading eyebrow="04 / EXPERIENCE" title="实习经历" description="从 AI 检索验证延伸到工业数据链路与业务工具，把方案落实为可检查的工程结果。" />
+            <SectionHeading eyebrow="03 / EXPERIENCE" title="实习经历" description="在工业自动化公司里，把产线、设备文档和日常业务都做成可交付的软件。" />
             <article className="experience-card reveal">
               <div className="experience-mark"><BriefcaseBusiness /></div>
               <div className="experience-main">
@@ -313,11 +279,11 @@ export default function Home() {
                 <p className="experience-location"><MapPin size={16} />Selangor, Malaysia</p>
               </div>
               <ul>
-                <li><strong>AI / RAG 评测：</strong>围绕企业文档检索验证 Embedding、Reranker 与本地推理方案，记录检索质量、延迟、内存和部署资源需求，迭代 Pipeline 并整理技术建议。</li>
-                <li><strong>工业软件：</strong>参与 Smart Track V2 的 OCR 扫描处理、产品规则与批次追溯开发，将扫描结果写入 PostgreSQL 并提供历史查询。</li>
-                <li><strong>可靠性验证：</strong>以 FakeCamera / FakePLC 和自动化测试检查异常分类、恢复及拒绝输出边界；真实相机和 PLC 仍待现场验证。</li>
-                <li><strong>业务工具：</strong>开发 BOM 与库存核对流程，按生产数量计算物料需求，区分缺料与数据异常并导出 Excel 报告。</li>
-                <li><strong>数据延伸：</strong>在本地开发版探索 SQLite 历史快照与库存助手，明确历史观察、文件验证及云端库存状态的区别。</li>
+                <li><strong>产线追溯系统：</strong>主导 Smart Track V2 的客户端与后端开发，对接 SICK 相机、三菱 PLC 和客户 SAP（SFTP 拣货单），用软件页面替代设备触摸屏，交付安装包与中英文说明书。</li>
+                <li><strong>企业业务平台：</strong>基于开源 Huly 二次开发公司业务系统，约 4 周提交 327 次，新增订单看板、采购与报价、审批仪表盘和 WhatsApp 客户沟通等模块。</li>
+                <li><strong>AI 辅助工程：</strong>编写 Claude Code 自定义 Skill，自动解析三菱、汇川 PLC 与台达、汇川触摸屏程序，生成梯形图网页、程序审查备注和中英文设备说明书。</li>
+                <li><strong>AI / RAG 评测：</strong>围绕企业文档检索验证 Embedding、Reranker 与本地推理方案，记录检索质量、延迟和资源需求，整理技术建议。</li>
+                <li><strong>业务工具：</strong>开发 BOM 与库存核对工具，按生产数量计算物料需求，区分缺料与数据异常并导出 Excel 报告。</li>
               </ul>
             </article>
           </div>
@@ -325,7 +291,7 @@ export default function Home() {
 
         <section className="section skills-section" id="skills">
           <div className="container">
-            <SectionHeading eyebrow="05 / TOOLKIT" title="技术技能" description="不以熟练度百分比包装能力，用项目中实际使用过的技术呈现工程范围。" />
+            <SectionHeading eyebrow="04 / TOOLKIT" title="技术技能" description="不以熟练度百分比包装能力，用项目中实际使用过的技术呈现工程范围。" />
             <div className="skills-grid">
               {skills.map((group, index) => (
                 <article className="skill-card reveal" key={group.title}>
@@ -339,7 +305,7 @@ export default function Home() {
 
         <section className="section" id="education">
           <div className="container">
-            <SectionHeading eyebrow="06 / EDUCATION" title="教育背景" />
+            <SectionHeading eyebrow="05 / EDUCATION" title="教育背景" />
             <article className="education-card reveal">
               <div className="education-year"><span>预计毕业</span><strong>2027.04</strong></div>
               <div><span className="mini-label">TAYLOR&apos;S UNIVERSITY</span><h3>泰莱大学</h3><p>信息科技学士</p></div>

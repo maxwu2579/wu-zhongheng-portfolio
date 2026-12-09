@@ -1,63 +1,69 @@
-export const ragCapabilities = [
-  "PDF / TXT / Markdown 解析与切分",
-  "本地 Embedding + ChromaDB",
-  "BM25 / Keyword + Vector Hybrid Retrieval",
-  "RRF Fusion 与 Cross-Encoder Reranking",
-  "Query Rewrite 与 Grounded Answer",
-  "文件名、页码 Citation",
-  "证据不足时拒绝编造",
-  "Langfuse Trace 与 Bad Case Analysis",
-  "离线 Evaluation / Benchmark",
-  "ONNX INT8 推理实验与自动化测试",
+export const smartTrackCapabilities = [
+  "SICK 相机 TCP 接收 OCR 结果，按版本化产品规则判定 PASS / RED / NO_READ",
+  "三菱 PLC（MX Component）状态读取与剔除联动",
+  "Machine 页面替代设备触摸屏：参数、配方、报警、计数与轴控制",
+  "批次锁定与追溯、历史检索、可配置 Excel / CSV 导出模板",
+  "SAP 拣货单经 SFTP 自动导入，批次解锁后自动回传",
+  "账号与按工厂权限、审计日志、离线授权与机器锁",
+  "FakeCamera / FakePLC 模拟环境，脱离现场设备完成验证",
 ];
 
 export const jarvisCapabilities = [
-  "Natural Language → Structured Task",
-  "Human-in-the-loop Confirmation",
-  "Persistent Task Execution",
-  "Queue / Worker 与 Retry / Recovery",
-  "Idempotency 与 Audit",
-  "Persistent Memory",
-  "Microsoft Graph integration",
-  "Document RAG 与 Environment Isolation",
+  "规划 Agent：一句话生成可编辑的多步计划，人工核对后原子创建",
+  "LLM 只输出结构化建议，后端 Pydantic 校验 + 工具白名单，不直接写库",
+  "文档 RAG：FTS5 / BM25 + 向量混合检索（RRF），后端分配引用，证据不足拒答",
+  "长期记忆提案确认、历史回忆与历史搜索",
+  "提醒 Worker：租约领取、at-least-once + 去重、每日简报",
+  "语音对话（本地 Whisper）与 Tailscale 私网手机访问",
+  "机械臂控制（模拟驱动）：预览 → 确认 → 执行，随时一键停止",
+];
+
+export const auraplexCapabilities = [
+  "订单生产看板与时间线：按部门、阶段跟踪每张订单",
+  "物料价格表、采购单与原子入库、月度采购趋势",
+  "报价单按物料价格表生成并打印，历史采购批量导入",
+  "WhatsApp Business 集成：会话、群聊、新客户配额、统一公司资料与拉黑策略",
+  "报销、请假、用车等审批申请与业务仪表盘",
+  "部门问题上报（附图片）与个人「今日任务」",
+  "删除操作按权限分级校验，并写入审计记录",
 ];
 
 export const skills = [
   {
     title: "AI / LLM",
-    description: "围绕检索质量、可验证回答与 Agent 工程化构建应用。",
-    items: ["RAG", "Embedding", "Vector Search", "Reranking", "Agent", "Tool / Function Calling", "Structured Output", "Langfuse", "ONNX"],
+    description: "围绕可验证回答、人工确认与 Agent 工程化构建应用。",
+    items: ["Agent", "Tool / Function Calling", "Structured Output", "RAG", "Hybrid Retrieval", "Reranking", "Memory", "Whisper", "Langfuse", "DeepSeek / OpenAI API"],
   },
   {
     title: "Backend",
-    description: "从 API、异步任务到数据库迁移与可靠执行。",
-    items: ["Python", "FastAPI", "Flask", "REST API", "SSE", "asyncio", "SQLAlchemy", "Alembic"],
+    description: "从 API、异步 Worker 到数据库迁移与可靠执行。",
+    items: ["Python", "FastAPI", "Node.js", "REST API", "SSE", "asyncio", "SQLAlchemy", "Alembic", "pytest"],
   },
   {
-    title: "Frontend",
-    description: "为 AI 系统构建清晰、可操作的产品界面。",
-    items: ["TypeScript", "JavaScript", "React", "Next.js", "Vue 3"],
+    title: "Frontend / Desktop",
+    description: "Web 业务系统与工业现场桌面客户端。",
+    items: ["TypeScript", "React", "Next.js", "Svelte", "Vue 3", "C# / WinForms", "xUnit"],
   },
   {
-    title: "Data / Engineering",
-    description: "覆盖数据存储、服务网关、容器化与外部集成。",
-    items: ["PostgreSQL", "MySQL", "SQLite", "ChromaDB", "Docker", "APISIX", "Git", "GitHub", "Microsoft Graph"],
+    title: "工业自动化",
+    description: "把软件接到相机、PLC 与企业系统上。",
+    items: ["SICK 相机 / TCP", "三菱 PLC / MX Component", "汇川 / 台达 HMI", "配方与报警", "SAP 拣货单", "SFTP / EDI"],
   },
   {
-    title: "Programming",
-    description: "以 Python 与 TypeScript 为主的多语言开发能力。",
-    items: ["Python", "TypeScript", "JavaScript", "C#", "SQL", "Java", "C++"],
+    title: "Data / DevOps",
+    description: "覆盖数据存储、部署、私网访问与交付。",
+    items: ["PostgreSQL", "SQLite", "ChromaDB", "Docker", "Tailscale", "APISIX", "Git / GitHub", "Microsoft Graph"],
   },
   {
-    title: "证书 / 语言",
-    description: "能够在中英文环境中学习、协作与交付。",
-    items: ["AWS Cloud Practitioner (2024)", "中文：母语", "英语：流利"],
+    title: "AI 辅助工程 / 证书",
+    description: "用 AI 编程工具提速，同时保持代码可审查。",
+    items: ["Claude Code 自定义 Skill", "AI 辅助代码审查", "AWS Cloud Practitioner (2024)", "中文：母语", "英语：流利"],
   },
 ];
 
 export const navigation = [
   { id: "projects", label: "项目" },
-  { id: "enterprise", label: "企业工程" },
+  { id: "other-projects", label: "其他项目" },
   { id: "experience", label: "实习经历" },
   { id: "skills", label: "技能" },
   { id: "education", label: "教育背景" },

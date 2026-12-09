@@ -174,7 +174,7 @@ export default function Home() {
 
               <div className="project-stats reveal">
                 <div><span>Iterations</span><strong>Phase 0 → 16A</strong><p>每阶段先写规格再实现</p></div>
-                <div><span>Test files</span><strong>81</strong><p>后端自动化测试</p></div>
+                <div><span>Automated tests</span><strong>1,400+</strong><p>pytest 测试用例</p></div>
                 <div><span>Migrations</span><strong>19</strong><p>Alembic 管理数据库结构</p></div>
                 <div><span>Model</span><strong>DeepSeek</strong><p>OpenAI 兼容网关，可替换</p></div>
               </div>
@@ -275,11 +275,11 @@ export default function Home() {
               <div className="experience-main">
                 <span className="mini-label">2026.09 — 至今</span>
                 <h3>Auraplex Sdn. Bhd.</h3>
-                <p className="experience-role">AI / 软件开发实习生</p>
+                <p className="experience-role">AI / 软件开发实习生 · 公司唯一技术人员</p>
                 <p className="experience-location"><MapPin size={16} />Selangor, Malaysia</p>
               </div>
               <ul>
-                <li><strong>产线追溯系统：</strong>主导 Smart Track V2 的客户端与后端开发，对接 SICK 相机、三菱 PLC 和客户 SAP（SFTP 拣货单），用软件页面替代设备触摸屏，交付安装包与中英文说明书。</li>
+                <li><strong>产线追溯系统：</strong>独立负责 Smart Track V2 的客户端与后端开发，对接 SICK 相机、三菱 PLC 和客户 SAP（SFTP 拣货单），用软件页面替代设备触摸屏，交付安装包与中英文说明书。</li>
                 <li><strong>企业业务平台：</strong>基于开源 Huly 二次开发公司业务系统，约 4 周提交 327 次，新增订单看板、采购与报价、审批仪表盘和 WhatsApp 客户沟通等模块。</li>
                 <li><strong>AI 辅助工程：</strong>编写 Claude Code 自定义 Skill，自动解析三菱、汇川 PLC 与台达、汇川触摸屏程序，生成梯形图网页、程序审查备注和中英文设备说明书。</li>
                 <li><strong>AI / RAG 评测：</strong>围绕企业文档检索验证 Embedding、Reranker 与本地推理方案，记录检索质量、延迟和资源需求，整理技术建议。</li>

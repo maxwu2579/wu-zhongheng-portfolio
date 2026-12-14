@@ -291,7 +291,7 @@ export default function Home() {
               </article>
               <article className="small-project reveal">
                 <div className="small-project-icon"><BookOpenCheck /></div>
-                <div><h4>AI 代码差异审查服务</h4><p>构建异步代码审查 HTTP 服务，接收 unified diff 后按文件边界分块扫描并生成结构化结果；支持轮询与 SSE，并实现幂等键、内容缓存、限流及并发控制。</p><div className="mini-stack"><span>Python</span><span>FastAPI</span><span>asyncio</span><span>SSE</span><span>DeepSeek API</span></div></div>
+                <div><h4>AI 代码差异审查服务</h4><p>企业技术作业，按给定接口规格独立实现。异步代码审查 HTTP 服务，接收 unified diff 后按文件边界分块扫描并生成结构化结果；支持轮询与 SSE，并实现幂等键、内容缓存、限流及并发控制。</p><div className="mini-stack"><span>Python</span><span>FastAPI</span><span>asyncio</span><span>SSE</span><span>DeepSeek API</span></div></div>
                 <a href="https://github.com/maxwu2579/diff-review-service" aria-label="查看 AI 代码差异审查服务 GitHub 仓库" {...externalProps}><GithubMark /> <ArrowUpRight /></a>
               </article>
             </div>

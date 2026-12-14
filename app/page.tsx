@@ -11,12 +11,13 @@ import {
   Mail,
   Lock,
   MapPin,
+  Workflow,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { RevealObserver } from "@/components/RevealObserver";
 import { ScreenshotFigure } from "@/components/ScreenshotFigure";
 import { SectionHeading } from "@/components/SectionHeading";
-import { auraplexCapabilities, jarvisCapabilities, skills, smartTrackCapabilities } from "./data";
+import { auraplexCapabilities, jarvisCapabilities, manualPipeline, manualRules, skills, smartTrackCapabilities } from "./data";
 
 const externalProps = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -248,6 +249,36 @@ export default function Home() {
           <div className="container">
             <div className="other-projects">
               <div className="subsection-title reveal"><span>02 / ALSO BUILT</span><h3>其他项目</h3></div>
+              <article className="skill-feature reveal">
+                <div className="skill-feature-head">
+                  <div className="small-project-icon"><Workflow /></div>
+                  <div>
+                    <span className="mini-label">AI 辅助工程 · CLAUDE CODE SKILL</span>
+                    <h4>PLC 与设备说明书自动化</h4>
+                    <p>设备的 PLC 与触摸屏工程只能用厂商软件打开，写说明书前得先把程序逐段读懂。我把“读程序 → 查隐患 → 写说明书”拆成 4 个 Claude Code Skill，让 AI 按固定流程和检查清单，把工程文件变成可交付的中英文文档。</p>
+                  </div>
+                </div>
+                <div className="skill-pipeline" aria-label="处理流程">
+                  {manualPipeline.map((stage, index) => (
+                    <div className={`pipeline-stage pipeline-${stage.kind}`} key={stage.title}>
+                      <span>{String(index + 1).padStart(2, "0")} / {stage.label}</span>
+                      <strong>{stage.title}</strong>
+                      <ul>{stage.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                    </div>
+                  ))}
+                </div>
+                <div className="skill-feature-stats">
+                  <div><strong>4</strong><p>个自定义 Skill</p></div>
+                  <div><strong>4 类</strong><p>PLC / 触摸屏工程格式</p></div>
+                  <div><strong>4 台</strong><p>贴标 / 包装设备已处理</p></div>
+                  <div><strong>v1.0</strong><p>中英文说明书已封版</p></div>
+                </div>
+                <div className="skill-feature-foot">
+                  <ul>{manualRules.map((rule) => <li key={rule}><CheckCircle2 size={15} aria-hidden="true" />{rule}</li>)}</ul>
+                  <div className="mini-stack"><span>Claude Code Skills</span><span>Python</span><span>Node.js docx</span><span>SVG</span><span>Word / PDF</span></div>
+                  <p className="skill-feature-note"><Lock size={14} aria-hidden="true" />涉及客户设备资料，不公开源码与文档；可用授权示例现场演示。</p>
+                </div>
+              </article>
               <article className="small-project reveal">
                 <div className="small-project-icon"><FileSearch /></div>
                 <div><h4>AI Knowledge Server / MAX</h4><p>面向真实文档问答的 RAG 系统：混合检索 + RRF 融合 + Cross-Encoder 重排，回答附文件与页码引用，证据不足时拒答；用 Langfuse 追踪全链路，最佳离线实验 Evidence Recall@5 为 21/21。</p><div className="mini-stack"><span>Python</span><span>FastAPI</span><span>ChromaDB</span><span>Cross-Encoder</span><span>Langfuse</span><span>Next.js</span></div></div>
@@ -275,13 +306,13 @@ export default function Home() {
               <div className="experience-main">
                 <span className="mini-label">2026.09 — 至今</span>
                 <h3>Auraplex Sdn. Bhd.</h3>
-                <p className="experience-role">AI / 软件开发实习生 · 公司唯一技术人员</p>
+                <p className="experience-role">AI / 软件开发实习生 · 承担主要软件开发工作</p>
                 <p className="experience-location"><MapPin size={16} />Selangor, Malaysia</p>
               </div>
               <ul>
                 <li><strong>产线追溯系统：</strong>独立负责 Smart Track V2 的客户端与后端开发，对接 SICK 相机、三菱 PLC 和客户 SAP（SFTP 拣货单），用软件页面替代设备触摸屏，交付安装包与中英文说明书。</li>
                 <li><strong>企业业务平台：</strong>基于开源 Huly 二次开发公司业务系统，约 4 周提交 327 次，新增订单看板、采购与报价、审批仪表盘和 WhatsApp 客户沟通等模块。</li>
-                <li><strong>AI 辅助工程：</strong>编写 Claude Code 自定义 Skill，自动解析三菱、汇川 PLC 与台达、汇川触摸屏程序，生成梯形图网页、程序审查备注和中英文设备说明书。</li>
+                <li><strong>AI 辅助工程：</strong>编写 4 个 Claude Code 自定义 Skill，不依赖厂商软件解析三菱、汇川 PLC 与台达、汇川触摸屏工程，生成梯形图网页、内部程序审查备注和中英文设备说明书；已用于 4 台设备，并打包成含安装脚本、范例与自动检查的工具包，方便同事复用。</li>
                 <li><strong>AI / RAG 评测：</strong>围绕企业文档检索验证 Embedding、Reranker 与本地推理方案，记录检索质量、延迟和资源需求，整理技术建议。</li>
                 <li><strong>业务工具：</strong>开发 BOM 与库存核对工具，按生产数量计算物料需求，区分缺料与数据异常并导出 Excel 报告。</li>
               </ul>
@@ -308,7 +339,7 @@ export default function Home() {
             <SectionHeading eyebrow="05 / EDUCATION" title="教育背景" />
             <article className="education-card reveal">
               <div className="education-year"><span>预计毕业</span><strong>2027.04</strong></div>
-              <div><span className="mini-label">TAYLOR&apos;S UNIVERSITY</span><h3>泰莱大学</h3><p>信息科技学士</p></div>
+              <div><span className="mini-label">UNIVERSITY</span><h3>Taylor&apos;s University</h3><p>信息科技学士</p></div>
               <div className="education-location"><MapPin size={18} /><span>马来西亚<br /><b>梳邦再也</b></span></div>
             </article>
           </div>

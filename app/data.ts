@@ -1,7 +1,7 @@
 export const smartTrackCapabilities = [
   "SICK 相机 TCP 接收 OCR 结果，按版本化产品规则判定 PASS / RED / NO_READ",
   "三菱 PLC（MX Component）状态读取与剔除联动",
-  "Machine 页面替代设备触摸屏：参数、配方、报警、计数与轴控制",
+  "Machine 页面：把触摸屏上的参数、配方、报警、计数与轴控制做进软件（台架验证）",
   "批次锁定与追溯、历史检索、可配置 Excel / CSV 导出模板",
   "SAP 拣货单经 SFTP 自动导入，批次解锁后自动回传",
   "账号与按工厂权限、审计日志、离线授权与机器锁",
@@ -57,7 +57,7 @@ export const skills = [
   {
     title: "AI 辅助工程 / 证书",
     description: "用 AI 编程工具提速，同时保持代码可审查。",
-    items: ["Claude Code 自定义 Skill", "AI 辅助代码审查", "AWS Cloud Practitioner (2024)", "中文：母语", "英语：流利"],
+    items: ["Claude Code 自定义 Skill", "AI 辅助代码审查", "AWS Cloud Practitioner (2024)", "中文：母语", "英语：工作语言（全英文授课）"],
   },
 ];
 

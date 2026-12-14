@@ -123,7 +123,7 @@ export default function Home() {
                   <div className="tag-row"><Tag>核心项目</Tag><Tag tone="teal">工业软件</Tag><Tag tone="neutral">C# · Python</Tag><Tag tone="neutral"><Lock size={11} aria-hidden="true" />&nbsp;私有仓库</Tag></div>
                   <p className="project-number">PROJECT 01</p>
                   <h3>Smart Track V2 <span>/ 产线 OCR 追溯系统</span></h3>
-                  <p className="project-lead">给贴标、包装产线用的 Windows 系统：接收相机 OCR 结果，按产品规则判定合格或剔除，联动 PLC，记录批次追溯，并和客户 SAP 自动交换数据。新版还用软件页面替代了设备的触摸屏。</p>
+                  <p className="project-lead">给贴标、包装产线用的 Windows 系统：接收相机 OCR 结果，按产品规则判定合格或剔除，联动 PLC，记录批次追溯，并和客户 SAP 自动交换数据。新版还把触摸屏上的参数、配方和报警做进了软件页面。</p>
                 </div>
               </div>
 
@@ -158,7 +158,7 @@ export default function Home() {
               </div>
 
               <div className="screenshot-grid">
-                <ScreenshotFigure src="/images/smart-track-machine.png" width={1600} height={805} alt="Smart Track V2 Machine 页面：配方、计数、偏移参数、报警和轴控制" title="Machine 页面 / 替代触摸屏" description="把原来触摸屏上的参数、配方、报警和轴控制搬进软件，没有 PLC 时也能用模拟数据演示。" />
+                <ScreenshotFigure src="/images/smart-track-machine.png" width={1600} height={805} alt="Smart Track V2 Machine 页面：配方、计数、偏移参数、报警和轴控制" title="Machine 页面 / 触摸屏功能软件化" description="把原来触摸屏上的参数、配方、报警和轴控制搬进软件，没有 PLC 时也能用模拟数据演示。" />
                 <ScreenshotFigure src="/images/smart-track-history.png" width={1600} height={804} alt="Smart Track V2 历史页面：按批次、产品、结果筛选扫描记录并导出 Excel" title="历史追溯与导出" description="按批次、产品、结果和时间检索每一次扫描，套用导出模板生成 Excel。" />
               </div>
             </article>
@@ -209,7 +209,7 @@ export default function Home() {
               </div>
 
               <div className="project-stats reveal">
-                <div><span>Commits</span><strong>327</strong><p>2026.11 – 2026.12，约 4 周</p></div>
+                <div><span>Workflow</span><strong>订单 → 入库</strong><p>生产看板、采购入库、报价打印</p></div>
                 <div><span>Modules</span><strong>6+</strong><p>订单、采购、报价、审批等</p></div>
                 <div><span>Integration</span><strong>WhatsApp</strong><p>会话、群聊、配额与资料</p></div>
                 <div><span>Delivery</span><strong>Docker images</strong><p>按版本发布镜像</p></div>
@@ -310,8 +310,8 @@ export default function Home() {
                 <p className="experience-location"><MapPin size={16} />Selangor, Malaysia</p>
               </div>
               <ul>
-                <li><strong>产线追溯系统：</strong>独立负责 Smart Track V2 的客户端与后端开发，对接 SICK 相机、三菱 PLC 和客户 SAP（SFTP 拣货单），用软件页面替代设备触摸屏，交付安装包与中英文说明书。</li>
-                <li><strong>企业业务平台：</strong>基于开源 Huly 二次开发公司业务系统，约 4 周提交 327 次，新增订单看板、采购与报价、审批仪表盘和 WhatsApp 客户沟通等模块。</li>
+                <li><strong>产线追溯系统：</strong>独立负责 Smart Track V2 的客户端与后端开发，对接 SICK 相机、三菱 PLC 和客户 SAP（SFTP 拣货单），把触摸屏的参数、配方与报警做进软件页面，交付安装包与中英文说明书。</li>
+                <li><strong>企业业务平台：</strong>基于开源 Huly 二次开发公司业务系统，在大型 Monorepo 中新增订单看板、采购与报价、审批仪表盘和 WhatsApp 客户沟通等模块。</li>
                 <li><strong>AI 辅助工程：</strong>编写 4 个 Claude Code 自定义 Skill，不依赖厂商软件解析三菱、汇川 PLC 与台达、汇川触摸屏工程，生成梯形图网页、内部程序审查备注和中英文设备说明书；已用于 4 台设备，并打包成含安装脚本、范例与自动检查的工具包，方便同事复用。</li>
                 <li><strong>AI / RAG 评测：</strong>围绕企业文档检索验证 Embedding、Reranker 与本地推理方案，记录检索质量、延迟和资源需求，整理技术建议。</li>
                 <li><strong>业务工具：</strong>开发 BOM 与库存核对工具，按生产数量计算物料需求，区分缺料与数据异常并导出 Excel 报告。</li>

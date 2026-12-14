@@ -61,6 +61,20 @@ export const skills = [
   },
 ];
 
+export const manualPipeline = [
+  { kind: "input", label: "INPUT", title: "工程文件", items: ["三菱 GX Works2", "汇川 AutoShop", "台达 DOPSoft", "汇川 InoTouch"] },
+  { kind: "core", label: "plc-decode", title: "解析成可读文本", items: ["带注释的指令表", "画面 / 按钮 / 宏", "报警与配方", "变量表"] },
+  { kind: "out", label: "plc-ladder-page", title: "交互梯形图网页", items: ["按程序分段画梯级", "每段中文讲解", "软元件搜索高亮"] },
+  { kind: "out", label: "plc-program-review", title: "内部审查备注", items: ["漏复位的自锁", "触摸屏地址错误", "模板残留 / 未用功能"] },
+  { kind: "out", label: "machine-manual", title: "中英文说明书", items: ["Word + PDF 双语", "按标注修订", "检查后封版"] },
+];
+
+export const manualRules = [
+  "说明书只写功能怎么用，不写程序原理",
+  "客户版与内部审查备注严格分开",
+  "封版前脚本检查：交叉引用、内部内容、寄存器名、英文版残留中文",
+];
+
 export const navigation = [
   { id: "projects", label: "项目" },
   { id: "other-projects", label: "其他项目" },
